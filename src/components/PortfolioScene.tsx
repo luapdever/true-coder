@@ -3,6 +3,7 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { StageContext, type Focus, type StageValue } from '../context/StageContext'
+import { useTheme } from '../hooks/useTheme'
 import { projects } from '../data/projects'
 import { scenes, type SceneId } from '../data/scenes'
 import AboutScene from '../scenes/AboutScene'
@@ -12,8 +13,10 @@ import ExperienceScene from '../scenes/ExperienceScene'
 import IntroScene from '../scenes/IntroScene'
 import ProjectsScene from '../scenes/ProjectsScene'
 import SkillsScene from '../scenes/SkillsScene'
+import CustomCursor from './CustomCursor'
 import Portrait from './Portrait'
 import SceneIndex from './SceneIndex'
+import ThemeToggle from './ThemeToggle'
 import ThoughtBubble from './ThoughtBubble'
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
@@ -54,6 +57,7 @@ export default function PortfolioScene() {
   const [activeProject, setActiveProject] = useState(0)
   const [focus, setFocus] = useState<Focus>(null)
   const [compact, setCompact] = useState(false)
+  const { theme, commit } = useTheme()
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -227,11 +231,13 @@ export default function PortfolioScene() {
       goToScene: (id) => goToSceneRef.current(id),
       goToProject: (index) => goToProjectRef.current(index),
       compact,
+      theme,
+      setTheme: commit,
       thought: focus
         ? { text: focus.thought, mood: focus.mood, key: focus.id }
         : { text: scene.thought, mood: scene.mood, key: scene.id },
     }
-  }, [activeIndex, activeProject, focus, compact])
+  }, [activeIndex, activeProject, focus, compact, theme, commit])
 
   return (
     <StageContext.Provider value={value}>
@@ -263,8 +269,12 @@ export default function PortfolioScene() {
           <ContactScene />
 
           <SceneIndex />
+          <ThemeToggle />
         </div>
       </div>
+
+      {/* Inside the provider so it can follow the theme. */}
+      <CustomCursor />
     </StageContext.Provider>
   )
 }

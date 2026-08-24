@@ -11,9 +11,9 @@ export default function EducationScene() {
   return (
     <Scene id="education" label="Education">
       <div className={`ml-auto flex h-full flex-col justify-center ${COMPACT_BAND} lg:w-[56%]`}>
-        <p data-a="left" className="label mb-6 text-accent lg:mb-9">
+        <h2 data-a="left" className="label mb-6 text-accent lg:mb-9">
           <span className="text-ink-soft/50">03 — </span>Education
-        </p>
+        </h2>
 
         <div className="flex flex-col gap-7 lg:gap-11">
           {education.map((step, index) => {

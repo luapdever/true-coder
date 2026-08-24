@@ -14,16 +14,11 @@ export default function IntroScene() {
             {profile.firstName} {profile.lastName}
           </span>
         </p>
-        <p data-a="down" className="label hidden text-ink-soft/70 sm:block">
-          {profile.location}
-        </p>
       </div>
 
-      {/* The name sits behind the portrait — he stands in his own headline. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-1/2 z-0 flex -translate-y-[74%] flex-col items-center"
-      >
+      {/* The name sits behind the portrait — he stands in his own headline.
+          This is also the document's only h1. */}
+      <h1 className="pointer-events-none absolute inset-x-0 top-1/2 z-0 flex -translate-y-[74%] flex-col items-center">
         <span className="overflow-hidden">
           <span
             data-a="reveal"
@@ -40,7 +35,8 @@ export default function IntroScene() {
             {profile.lastName}
           </span>
         </span>
-      </div>
+        <span className="sr-only"> — {profile.role}</span>
+      </h1>
 
       <FloatingNavigation />
 
@@ -60,11 +56,7 @@ export default function IntroScene() {
 
         <p data-a="fade" className="flex items-center gap-2 pb-1">
           <span className="label text-ink-soft/70">Scroll to explore</span>
-          <MoveDown
-            aria-hidden
-            className="size-3.5 animate-bounce text-accent"
-            strokeWidth={1.5}
-          />
+          <MoveDown aria-hidden className="scroll-cue size-3.5 text-accent" strokeWidth={1.5} />
         </p>
       </div>
 

@@ -36,9 +36,13 @@ export default function ProjectsScene() {
   return (
     <Scene id="projects" label="Projects">
       <div className={`flex h-full gap-6 ${COMPACT_BAND} lg:gap-10`}>
+        {/* The visible label exists twice (wide / compact), so the heading that
+            assistive tech and crawlers read is declared once, here. */}
+        <h2 className="sr-only">Projects</h2>
+
         {/* Index of the case studies */}
         <div className="hidden w-[20%] shrink-0 flex-col lg:flex">
-          <p data-a="down" className="label mb-7 text-accent">
+          <p aria-hidden data-a="down" className="label mb-7 text-accent">
             <span className="text-ink-soft/50">06 — </span>Projects
           </p>
 
@@ -107,7 +111,7 @@ export default function ProjectsScene() {
 
         {/* Active case study */}
         <div className="flex min-w-0 flex-1 flex-col justify-start lg:justify-center">
-          <p data-a="down" className="label mb-4 text-accent lg:hidden">
+          <p aria-hidden data-a="down" className="label mb-4 text-accent lg:hidden">
             <span className="text-ink-soft/50">06 — </span>Projects
           </p>
 
@@ -123,6 +127,8 @@ export default function ProjectsScene() {
                   alt={`${project.name} interface`}
                   loading="lazy"
                   className="size-full object-cover object-top"
+                  // Bright product UIs would glare against dark paper.
+                  style={{ filter: 'var(--shot-treatment)' }}
                 />
               ) : (
                 <span className="display flex size-full items-center justify-center text-[clamp(1.5rem,4vw,3rem)] text-ink-soft/25">

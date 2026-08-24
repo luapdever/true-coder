@@ -7,12 +7,14 @@
 @import '@fontsource/josefin-slab/400.css';
 @import '@fontsource/josefin-slab/600.css';
 
+/* Theme is driven by an attribute, not the OS query, so the toggle wins. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
   --font-sans: 'Josefin Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-slab: 'Josefin Slab', ui-serif, Georgia, serif;
 
-  /* Palette inherited from the original site, flipped to a light key.
-     ink/ink-soft/sand/accent are the exact source values. */
+  /* Light key. ink/ink-soft/sand are the original site's values, flipped. */
   --color-paper: #fafafa;
   --color-paper-pure: #ffffff;
   --color-ink: #121212;
@@ -26,6 +28,38 @@
   --shadow-lift: 0 1px 2px rgb(18 18 18 / 0.05), 0 24px 60px -28px rgb(18 18 18 / 0.24);
 }
 
+:root {
+  /* Non-utility tokens: consumed by inline styles that need theme awareness. */
+  --plinth-core: rgb(220 215 201 / 0.9);
+  --plinth-mid: rgb(220 215 201 / 0.22);
+  --portrait-shadow: 0 26px 40px rgb(18 18 18 / 0.14);
+  --shot-treatment: none;
+}
+
+/* Dark key: the original portfolio's own identity — near-black paper, warm
+   sand type, and #07bc0c doing the talking. */
+[data-theme='dark'] {
+  --color-paper: #0f100f;
+  --color-paper-pure: #171917;
+  --color-ink: #e9e5db;
+  --color-ink-soft: #a3ada2;
+  --color-sand: #2b302b;
+  --color-line: #262b26;
+  --color-accent: #07bc0c;
+  --color-live: #07bc0c;
+
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 34px -12px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.55), 0 24px 60px -28px rgb(0 0 0 / 0.85);
+
+  /* The cut-out is dark-on-dark, so the plinth becomes a green halo and the
+     portrait itself is lifted a notch. */
+  /* Composited with mix-blend-screen, so these read as emitted light. */
+  --plinth-core: rgb(7 188 12 / 0.3);
+  --plinth-mid: rgb(7 188 12 / 0.09);
+  --portrait-shadow: 0 26px 46px rgb(0 0 0 / 0.65);
+  --shot-treatment: brightness(0.86) contrast(1.03);
+}
+
 @layer base {
   *,
   *::before,
@@ -35,6 +69,7 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    background: var(--color-paper);
   }
 
   body {
@@ -68,6 +103,17 @@
   ::selection {
     background: var(--color-sand);
     color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* Host-injected deploy badge — not part of the composition. */
+  #nl-badge {
+    display: none !important;
   }
 
   /* Slim, unobtrusive scrollbar — the scroll is the interface here. */
@@ -113,6 +159,62 @@
   }
 }
 
+/* Short viewports (landscape phones, small laptops): shrink the type scale
+   rather than let a scene grow past its 100svh box. */
+@media (max-height: 560px) {
+  :root {
+    font-size: 13px;
+  }
+  .display {
+    line-height: 0.92;
+  }
+}
+
+/* A slow, small drift — the generic bounce read as a template tic. */
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(-2px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+.scroll-cue {
+  animation: scroll-cue 2.4s ease-in-out infinite;
+}
+
+/* ── Theme switch ────────────────────────────────────────────────────────
+   The incoming theme is revealed through a circle growing from the toggle.
+   Browsers without the View Transition API fall back to the painted wipe
+   in ThemeToggle.tsx. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 0;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-reveal 0.75s cubic-bezier(0.32, 0, 0.16, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--switch-x, 50%) var(--switch-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--switch-r, 150vmax) at var(--switch-x, 50%) var(--switch-y, 50%));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -120,5 +222,10 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

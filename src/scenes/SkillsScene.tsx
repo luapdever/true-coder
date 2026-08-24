@@ -45,9 +45,9 @@ export default function SkillsScene() {
   return (
     <Scene id="skills" label="Skills">
       <div className={`flex h-full flex-col ${COMPACT_BAND}`}>
-        <p data-a="down" className="label text-accent">
+        <h2 data-a="down" className="label text-accent">
           <span className="text-ink-soft/50">04 — </span>Skills
-        </p>
+        </h2>
 
         <div className="flex flex-1 items-center justify-between gap-4 lg:pb-[8svh]">
           <div>

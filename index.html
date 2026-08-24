@@ -2,17 +2,145 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/portrait.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#fafafa" />
+
+    <!-- One place to change if the site is deployed elsewhere: this URL, the
+         canonical link, og:url and public/sitemap.xml must agree. -->
+    <link rel="canonical" href="https://fresnel-aglossi.netlify.app/" />
+
+    <title>Fresnel AGLOSSI — Frontend Developer (React, Vue, TypeScript)</title>
     <meta
       name="description"
-      content="Fresnel AGLOSSI — Frontend Developer building interfaces for medical and fintech products. Engineering background, software focus."
+      content="Fresnel AGLOSSI, frontend developer since 2022. I design and build modern web interfaces for medical and fintech products with React, Vue, Nuxt, Next and TypeScript — engineering-trained, software-focused."
     />
-    <title>Fresnel AGLOSSI — Frontend Developer</title>
+    <meta name="author" content="Fresnel AGLOSSI" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#fafafa" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="icon" type="image/png" href="/portrait.png" />
+    <link rel="apple-touch-icon" href="/portrait.png" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://fresnel-aglossi.netlify.app/" />
+    <meta property="og:site_name" content="Fresnel AGLOSSI" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:title" content="Fresnel AGLOSSI — Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Frontend developer since 2022, building interfaces for medical and fintech products. React, Vue, Nuxt, Next, TypeScript."
+    />
+    <meta property="og:image" content="https://fresnel-aglossi.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fresnel AGLOSSI, Frontend Developer" />
+    <meta property="profile:first_name" content="Fresnel" />
+    <meta property="profile:last_name" content="AGLOSSI" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fresnel AGLOSSI — Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Frontend developer since 2022, building interfaces for medical and fintech products."
+    />
+    <meta name="twitter:image" content="https://fresnel-aglossi.netlify.app/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Fresnel AGLOSSI",
+        "givenName": "Fresnel",
+        "familyName": "AGLOSSI",
+        "jobTitle": "Frontend Developer",
+        "url": "https://fresnel-aglossi.netlify.app/",
+        "image": "https://fresnel-aglossi.netlify.app/og-image.jpg",
+        "email": "mailto:fresnelcresusaglossi@gmail.com",
+        "telephone": "+22950368698",
+        "description": "Frontend developer since 2022, specialised in modern, performant and interactive web interfaces for medical and fintech products. Engineering-trained, currently completing a master's in software engineering.",
+        "address": { "@type": "PostalAddress", "addressCountry": "BJ" },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "ESGIS — École Supérieure de Gestion, d'Informatique et de Sciences"
+        },
+        "worksFor": [
+          { "@type": "Organization", "name": "Kea Medical" },
+          { "@type": "Organization", "name": "Open SI" }
+        ],
+        "knowsAbout": [
+          "Frontend development",
+          "React",
+          "Vue.js",
+          "Nuxt.js",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Tailwind CSS",
+          "NestJS",
+          "Node.js",
+          "Strapi",
+          "PostgreSQL",
+          "REST APIs",
+          "Software architecture",
+          "User interface design"
+        ],
+        "knowsLanguage": ["fr", "en"],
+        "sameAs": [
+          "https://github.com/Truecoder513",
+          "https://www.linkedin.com/in/fresnel-aglossi-0a2774240"
+        ]
+      }
+    </script>
+
+    <!-- Resolve the theme before first paint so there is no flash. Mirrors
+         resolveTheme() in src/hooks/useTheme.ts. -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('fresnel-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.dataset.theme = theme
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', theme === 'dark' ? '#0f100f' : '#fafafa')
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
+
+    <noscript>
+      <h1>Fresnel AGLOSSI — Frontend Developer</h1>
+      <p>
+        Frontend developer since 2022, building modern, performant and interactive web interfaces
+        for medical and fintech products. Engineering-trained (Licence en génie), currently
+        completing a Master en génie logiciel.
+      </p>
+      <h2>Experience</h2>
+      <ul>
+        <li>2022 → now — Frontend Developer (freelance), Kea Medical — medical</li>
+        <li>2025 → 2027 — Frontend Developer, Open SI — fintech &amp; medical</li>
+      </ul>
+      <h2>Core technologies</h2>
+      <p>React, Vue.js, Nuxt.js, Next.js, TypeScript, JavaScript, Tailwind CSS.</p>
+      <h2>Also working with</h2>
+      <p>NestJS, Node.js, Strapi, PostgreSQL, REST APIs, authentication, backend integrations.</p>
+      <h2>Contact</h2>
+      <p>
+        <a href="mailto:fresnelcresusaglossi@gmail.com">fresnelcresusaglossi@gmail.com</a> ·
+        <a href="https://github.com/Truecoder513">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/fresnel-aglossi-0a2774240">LinkedIn</a>
+      </p>
+      <p>This portfolio is an interactive experience and requires JavaScript.</p>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

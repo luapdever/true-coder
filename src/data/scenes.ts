@@ -46,7 +46,7 @@ export const scenes: SceneDef[] = [
     portrait: { xPercent: 0, yPercent: 5, scale: 1, rotate: 0 },
     portraitCompact: { xPercent: 0, yPercent: -4, scale: 0.62, rotate: 0 },
     bubble: { x: 22, y: -32 },
-    bubbleCompact: { x: 0, y: -34 },
+    bubbleCompact: { x: 0, y: -26 },
   },
   {
     id: 'about',

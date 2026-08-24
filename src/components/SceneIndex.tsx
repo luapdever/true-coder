@@ -33,7 +33,9 @@ export default function SceneIndex() {
                       title is already carried by the thought bubble on hover. */}
                   <span
                     className={`label transition-colors duration-500 ${
-                      active ? 'text-accent' : 'text-ink-soft/35 group-hover:text-ink-soft'
+                      active
+                        ? 'text-accent'
+                        : 'text-ink-soft/35 group-hover:text-ink-soft dark:text-ink-soft/50'
                     }`}
                   >
                     {scene.num}
@@ -54,8 +56,9 @@ export default function SceneIndex() {
       </nav>
 
       {/* Compact: one hairline of progress. The scene already names itself. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 px-[max(1.25rem,5vw)] pt-[max(1rem,2.5svh)] lg:hidden">
-        <span className="hairline block h-px w-full overflow-hidden">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center px-[max(1.25rem,5vw)] pt-[max(1rem,2.5svh)] lg:hidden">
+        {/* Stops short of the theme toggle sharing this row. */}
+        <span className="hairline mt-[1.05rem] block h-px w-[calc(100%-3.25rem)] overflow-hidden">
           <span
             className="block h-px bg-accent transition-transform duration-700 ease-out"
             style={{

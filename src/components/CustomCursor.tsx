@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { useLayoutEffect, useRef, useState } from 'react'
+import { useStage } from '../context/StageContext'
 
 const INTERACTIVE = 'a, button, [data-cursor]'
 
@@ -15,6 +16,15 @@ export default function CustomCursor() {
   )
   const dotRef = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
+  const { theme } = useStage()
+
+  // GSAP resolved the ring colour when the pointer last crossed something, so
+  // a theme switch has to re-apply it rather than wait for the next hover.
+  useLayoutEffect(() => {
+    if (!enabled) return
+    gsap.set(ringRef.current, { borderColor: 'var(--color-ink)' })
+    gsap.set(dotRef.current, { backgroundColor: 'var(--color-ink)' })
+  }, [theme, enabled])
 
   useLayoutEffect(() => {
     if (!enabled) return

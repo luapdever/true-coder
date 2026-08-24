@@ -11,9 +11,9 @@ export default function ExperienceScene() {
   return (
     <Scene id="experience" label="Experience">
       <div className={`flex h-full flex-col justify-center ${COMPACT_BAND} lg:w-[58%]`}>
-        <p data-a="right" className="label mb-6 text-accent lg:mb-9">
+        <h2 data-a="right" className="label mb-6 text-accent lg:mb-9">
           <span className="text-ink-soft/50">05 — </span>Experience
-        </p>
+        </h2>
 
         <ol className="flex flex-col">
           {experiences.map((experience, index) => {

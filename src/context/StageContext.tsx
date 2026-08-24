@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 import type { Mood } from '../data/profile'
 import type { SceneDef, SceneId } from '../data/scenes'
 import { scenes } from '../data/scenes'
+import type { Theme } from '../hooks/useTheme'
 
 /** What the character is currently reacting to. `null` falls back to the scene default. */
 export type Focus = { id: string; thought: string; mood: Mood } | null
@@ -15,6 +16,8 @@ export type StageValue = {
   goToScene: (id: SceneId) => void
   goToProject: (index: number) => void
   compact: boolean
+  theme: Theme
+  setTheme: (theme: Theme) => void
   thought: { text: string; mood: Mood; key: string }
 }
 
@@ -27,6 +30,8 @@ const fallback: StageValue = {
   goToScene: () => {},
   goToProject: () => {},
   compact: false,
+  theme: 'light',
+  setTheme: () => {},
   thought: { text: scenes[0].thought, mood: scenes[0].mood, key: 'intro' },
 }
 
